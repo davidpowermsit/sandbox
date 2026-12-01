@@ -1,4 +1,4 @@
-from sandbox.scrapbook.my_func import char_counter, has_at_symbol, is_consecutive_even
+from sandbox.scrapbook.python_basics.my_func import char_counter, has_at_symbol, is_consecutive_even
 
 """
 README!!!!!

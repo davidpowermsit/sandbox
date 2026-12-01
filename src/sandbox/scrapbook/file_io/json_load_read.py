@@ -1,4 +1,7 @@
-"""Scrapbook: json.load / json.loads (reading) and json.dump / json.dumps (writing)."""
+"""
+Scrapbook: json.load / json.loads (reading) and json.dump / json.dumps (writing).
+https://app.masterschool.com/campus/notion/1aa9418319f38009a586c2840d14cc5b
+"""
 
 import json
 from pathlib import Path

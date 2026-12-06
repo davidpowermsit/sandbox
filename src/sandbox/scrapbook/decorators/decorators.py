@@ -1,5 +1,8 @@
 """Class work on decorators."""
 
+from collections.abc import Callable
+from typing import Any
+
 SERVICE_PORTS = {
     "ftp": 21,
     "ssh": 22,
@@ -16,9 +19,11 @@ SERVICE_PORTS = {
 }
 
 
-def probe_config(ports):  # layer 1: receives the setting
-    def decorator(func):  # layer 2: receives the function
-        def wrapper(*args, **kwargs):  # layer 3: runs on every call
+def probe_config(
+    ports: dict[str, int],
+) -> Callable[[Callable[..., Any]], Callable[..., Any]]:  # layer 1: receives the setting
+    def decorator(func: Callable[..., Any]) -> Callable[..., Any]:  # layer 2: receives the function
+        def wrapper(*args: Any, **kwargs: Any) -> Any:  # layer 3: runs on every call
             service = func.__name__.split("__")[0].lower()
             kwargs["port"] = ports[service]  # uses `ports` from layer 1 (closure)
             return func(*args, **kwargs)
@@ -29,7 +34,7 @@ def probe_config(ports):  # layer 1: receives the setting
 
 
 @probe_config(SERVICE_PORTS)  # parentheses -> 3 layers
-def pop3__probe(port):
+def pop3__probe(port: int) -> None:
     print(f"probing pop3 on port {port}")
 
 
@@ -38,7 +43,7 @@ LAB_PORTS = {"ssh": 2222, "http": 8080}
 
 
 @probe_config(LAB_PORTS)
-def ssh__probe(port):
+def ssh__probe(port: int) -> None:
     print(f"probing ssh on port {port}")
 
 

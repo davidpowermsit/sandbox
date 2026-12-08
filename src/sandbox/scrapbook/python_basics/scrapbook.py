@@ -1,5 +1,7 @@
 import datetime as dt
 
+from sandbox.prompts import prompt_text
+
 top_fruits = ["apple", "banana", "cherry", "date", "elderberry", "fig", "grape", "honeydew", "kiwi", "lemon"]
 
 
@@ -34,7 +36,7 @@ while running:
     choice = input("Type Add, Remove, List or Exit: ").strip().lower()
 
     if choice == "add":
-        fruit = input("Which fruit do you want to add? ").strip()
+        fruit = prompt_text("Which fruit do you want to add? ")
         fruits.append(fruit)
     elif choice == "remove":
         if fruits:

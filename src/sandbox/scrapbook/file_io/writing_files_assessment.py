@@ -1,5 +1,7 @@
 from pathlib import Path
 
+from sandbox.prompts import prompt_text
+
 DATA_DIR = Path(__file__).parent / "data" / "txt"
 
 timesheet_path = DATA_DIR / "timesheet.rtf"
@@ -19,8 +21,8 @@ print("Question 1 - Search and Replace\n")
 
 
 def search_and_replace() -> None:
-    filename = input("Filename: ")
-    old_word = input("Word to replace: ")
+    filename = prompt_text("Filename: ")
+    old_word = prompt_text("Word to replace: ")
     new_word = input("Replacement word: ")
 
     with open(filename) as source:

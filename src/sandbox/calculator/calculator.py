@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from sandbox.prompts import prompt_int, prompt_text
+
 
 def parse_user_input(text: str) -> tuple[int, int, str]:
     """Finds the operator from the user input which may have negitive values e.g. -1-1 or 1--1. Once found return two values and opperator"""
@@ -58,10 +60,10 @@ def calculate(val1: int, val2: int, opp: str) -> Result:
 def main() -> None:
     print("Welcome to the Python calculator!")
 
-    times = int(input("How many calculations do you want to do? "))
+    times = prompt_int("How many calculations do you want to do? ")
 
     for _i in range(times):
-        user_input = input("Enter a calculate: ")
+        user_input = prompt_text("Enter a calculate: ")
 
         val1, val2, opp = parse_user_input(user_input)
 

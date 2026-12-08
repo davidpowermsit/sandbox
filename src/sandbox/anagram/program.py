@@ -3,6 +3,7 @@ from pathlib import Path
 
 from sandbox.anagram.engine import find_anagram
 from sandbox.anagram.file_utility import load_dictionary
+from sandbox.prompts import prompt_text
 
 
 def main() -> None:
@@ -11,7 +12,7 @@ def main() -> None:
 
     running = True
 
-    ini_name = input("Please enter your full name: ")
+    ini_name = prompt_text("Please enter your full name: ")
     name = "".join(ini_name.lower().split())
     name = name.replace("-", "")
     limit = len(name)

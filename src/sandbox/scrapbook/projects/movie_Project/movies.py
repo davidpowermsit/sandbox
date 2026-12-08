@@ -6,6 +6,7 @@ from datetime import datetime
 import matplotlib.pyplot as plt
 from rapidfuzz.distance import Levenshtein
 
+from sandbox.prompts import prompt_float, prompt_int, prompt_text
 from sandbox.scrapbook.projects.movie_Project import movie_storage
 
 PADDING = 22
@@ -60,41 +61,6 @@ def run_menu() -> None:
                     create_histogram(movies)
         except OSError:
             print("Could not save your changes to the movie database.")
-
-
-def prompt_text(prompt: str) -> str:
-    """Ask until the user enters a non-empty string."""
-    while True:
-        value = input(prompt).strip()
-        if value:
-            return value
-        print("Input cannot be empty. Please try again.")
-
-
-def prompt_int(prompt: str, low: int, high: int) -> int:
-    """Ask until the user enters a whole number between low and high."""
-    while True:
-        try:
-            value = int(input(prompt).strip())
-        except ValueError:
-            print("Please enter a whole number.")
-            continue
-        if low <= value <= high:
-            return value
-        print(f"Please enter a number between {low} and {high}.")
-
-
-def prompt_float(prompt: str, low: float, high: float) -> float:
-    """Ask until the user enters a number between low and high."""
-    while True:
-        try:
-            value = float(input(prompt).strip())
-        except ValueError:
-            print("Please enter a number.")
-            continue
-        if low <= value <= high:
-            return value
-        print(f"Please enter a number between {low} and {high}.")
 
 
 def menu() -> int:

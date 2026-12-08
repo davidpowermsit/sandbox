@@ -3,6 +3,8 @@ from pathlib import Path
 
 from sqlalchemy import Engine, create_engine, text
 
+from sandbox.prompts import prompt_int
+
 DB_PATH: Path = Path(__file__).parent / "data" / "textbook.sqlite3"
 
 # Create an engine that connects to the SQLite database file
@@ -33,12 +35,7 @@ def run_query(query: str, params: dict[str, str | int]) -> None:
 
 def ask_year(prompt: str) -> int:
     """Ask for a year until the user types a whole number."""
-    while True:
-        user_input = input(prompt)
-        try:
-            return int(user_input)
-        except ValueError:
-            print("  Please enter a year as a number, e.g. 1937.")
+    return prompt_int(prompt, error="  Please enter a year as a number, e.g. 1937.")
 
 
 def search_by_year() -> None:

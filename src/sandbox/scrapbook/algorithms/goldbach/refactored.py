@@ -1,3 +1,6 @@
+from sandbox.prompts import prompt_int
+
+
 def is_sum_of_two_primes(number: int) -> bool:
     # Guard for even numbers
     if number % 2 == 1:
@@ -23,14 +26,6 @@ def _is_prime(candidate_int: int) -> bool:
     return True
 
 
-def _get_number() -> int:
-    while True:
-        user_input = input("Enter a number: ")
-        try:
-            return int(user_input)
-        except ValueError:
-            print(f"'{user_input}' is not a valid integer. Please try again.")
-
-
-number = _get_number()
-is_sum_of_two_primes(number)
+if __name__ == "__main__":
+    number = prompt_int("Enter a number: ")
+    is_sum_of_two_primes(number)

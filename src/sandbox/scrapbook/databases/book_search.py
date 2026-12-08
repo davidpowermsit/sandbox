@@ -33,13 +33,8 @@ def run_query(query: str, params: dict[str, str | int]) -> None:
     print(LINE)
 
 
-def ask_year(prompt: str) -> int:
-    """Ask for a year until the user types a whole number."""
-    return prompt_int(prompt, error="  Please enter a year as a number, e.g. 1937.")
-
-
 def search_by_year() -> None:
-    year = ask_year("Enter a year: ")
+    year = prompt_int("Enter a year: ")
     query = "SELECT title, publication_year FROM books WHERE publication_year = :year"
     run_query(query, {"year": year})
 
@@ -52,8 +47,8 @@ def search_by_title() -> None:
 
 
 def search_by_year_range() -> None:
-    start = ask_year("Enter the start year: ")
-    end = ask_year("Enter the end year: ")
+    start = prompt_int("Enter the start year: ")
+    end = prompt_int("Enter the end year: ")
     query = (
         "SELECT title, publication_year FROM books "
         "WHERE publication_year BETWEEN :start AND :end "
@@ -64,8 +59,8 @@ def search_by_year_range() -> None:
 
 def search_by_year_range_and_title() -> None:
     search_input = input("Enter part of a title: ")
-    start = ask_year("Enter the start year: ")
-    end = ask_year("Enter the end year: ")
+    start = prompt_int("Enter the start year: ")
+    end = prompt_int("Enter the end year: ")
     query = (
         "SELECT title, publication_year FROM books "
         "WHERE title LIKE :pattern "
